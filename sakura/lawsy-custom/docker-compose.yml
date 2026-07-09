@@ -1,0 +1,36 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: lawsy
+      POSTGRES_PASSWORD: lawsy
+      POSTGRES_DB: lawsy
+    ports:
+      - "5432:5432"
+    volumes:
+      - lawsy-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lawsy"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./app
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: postgresql://lawsy:lawsy@db:5432/lawsy
+      SAKURA_AI_BASE_URL: ${SAKURA_AI_BASE_URL:-https://api.ai.sakura.ad.jp/v1}
+      SAKURA_AI_API_KEY: ${SAKURA_AI_API_KEY}
+      BRAVE_API_KEY: ${BRAVE_API_KEY}
+      MODEL_ID: ${MODEL_ID:-preview/Kimi-K2.6}
+      LIGHT_MODEL_ID: ${LIGHT_MODEL_ID:-preview/Qwen3.6-35B-A3B}
+      EMBEDDING_MODEL_ID: ${EMBEDDING_MODEL_ID:-multilingual-e5-large}
+      API_KEY: ${API_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  lawsy-pgdata:
