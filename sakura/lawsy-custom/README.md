@@ -94,7 +94,7 @@ curl -X POST http://localhost:8080/ \
 |---|---|---|
 | `SAKURA_AI_BASE_URL` | `https://api.ai.sakura.ad.jp/v1` | さくらのAI Engine のエンドポイント |
 | `SAKURA_AI_API_KEY` | （必須） | さくらのAI Engine の API キー |
-| `BRAVE_API_KEY` | （必須） | Brave Search API のキー |
+| `BRAVE_API_KEY` | （任意） | Brave Search API のキー。未設定なら Web 検索なし（条文 DB のみ）で動作 |
 | `MODEL_ID` | `preview/Kimi-K2.6` | レポート生成に使うモデル |
 | `LIGHT_MODEL_ID` | `preview/Qwen3.6-35B-A3B` | 法令名推定・条文選択に使う軽量モデル |
 | `EMBEDDING_MODEL_ID` | `multilingual-e5-large` | 法令名検索の埋め込みモデル |

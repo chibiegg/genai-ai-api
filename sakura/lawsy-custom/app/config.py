@@ -72,9 +72,9 @@ def load_config() -> AppConfig:
     if not api_key:
         raise ValueError("SAKURA_AI_API_KEY environment variable must be set.")
 
-    brave_api_key = os.environ.get(BRAVE_API_KEY) or os.environ.get("BRAVE_SEARCH_API_KEY")
-    if not brave_api_key:
-        raise ValueError("BRAVE_API_KEY environment variable must be set.")
+    # Brave Search は任意。未設定の場合は Web 検索なしで動作する
+    # （法令名推定は LLM の知識のみで行い、条文 DB の裏付けは維持される）。
+    brave_api_key = os.environ.get(BRAVE_API_KEY) or os.environ.get("BRAVE_SEARCH_API_KEY") or ""
 
     return AppConfig(
         log_level=get_env_param(LOG_LEVEL, DEFAULT_LOG_LEVEL, str).upper(),

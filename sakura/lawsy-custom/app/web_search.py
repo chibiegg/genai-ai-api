@@ -21,7 +21,13 @@ PAGE_TEXT_MAX_CHARS = 4000
 
 
 def brave_search(query: str, api_key: str, count: int = 8) -> list[dict]:
-    """Brave Search API で Web 検索し、web_hits 形式のリストを返す。"""
+    """Brave Search API で Web 検索し、web_hits 形式のリストを返す。
+
+    API キーが未設定の場合は Web 検索をスキップして空リストを返す。
+    """
+    if not api_key:
+        logger.info("BRAVE_API_KEY is not set. Skipping web search.")
+        return []
     try:
         resp = requests.get(
             BRAVE_SEARCH_ENDPOINT,
